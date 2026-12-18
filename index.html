@@ -1,1 +1,229 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Top Tickets | Discover Events</title>
+<style>
+:root {
+  --bg:#101827;
+  --panel:#172338;
+  --gold:#f4bd50;
+  --white:#f8fafc;
+  --muted:#aab6c8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  border-bottom:1px solid #29364a;
+}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:var(--gold)}
+nav a{
+  color:var(--white);
+  text-decoration:none;
+  margin-left:22px;
+  font-size:14px;
+}
+.hero{
+  padding:75px 7% 65px;
+  text-align:center;
+  background:linear-gradient(135deg,#172338,#263b59);
+}
+.hero h1{
+  font-size:clamp(34px,6vw,58px);
+  margin:0 0 16px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.6;
+}
+.search{
+  max-width:850px;
+  margin:32px auto 0;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+input,select{
+  flex:1;
+  min-width:180px;
+  padding:16px;
+  border:1px solid #41516a;
+  border-radius:9px;
+  background:#101827;
+  color:white;
+  font-size:15px;
+}
+button{
+  padding:15px 24px;
+  border:0;
+  border-radius:9px;
+  background:var(--gold);
+  color:#172338;
+  font-weight:bold;
+  font-size:15px;
+}
+main{padding:45px 7%;min-height:330px}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.section-heading h2{font-size:27px}
+.states{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:20px 0 30px;
+}
+.states span{
+  padding:9px 13px;
+  border:1px solid #41516a;
+  border-radius:20px;
+  color:var(--muted);
+  font-size:13px;
+}
+.empty{
+  text-align:center;
+  padding:45px 20px;
+  background:var(--panel);
+  border:1px solid #29364a;
+  border-radius:14px;
+}
+.empty .symbol{font-size:40px}
+.empty p{color:var(--muted);line-height:1.6}
+footer{
+  border-top:1px solid #29364a;
+  padding:30px 7%;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:17px 5%}
+  nav a{margin-left:10px;font-size:12px}
+  .hero{padding:55px 5%}
+  main{padding:30px 5%}
+  .search{flex-direction:column}
+  input,select,button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TOP <span>TICKETS</span></div>
+  <nav>
+    <a href="#events">Explore</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Find Your Next <span>Experience.</span></h1>
+  <p>Discover concerts, festivals, sports, conferences<br>
+  and unforgettable events across the United States.</p>
+
+  <div class="search">
+    <input id="keyword" type="search"
+      placeholder="Search events or cities...">
+    <select id="state">
+      <option value="">All 50 States</option>
+    </select>
+    <button onclick="searchEvents()">Explore Events</button>
+  </div>
+</section>
+
+<main id="events">
+  <div class="section-heading">
+    <h2>Explore Events</h2>
+    <span style="color:#aab6c8">Across the United States</span>
+  </div>
+
+  <div class="states">
+    <span>Music</span>
+    <span>Sports</span>
+    <span>Festivals</span>
+    <span>Business</span>
+    <span>Arts & Culture</span>
+    <span>Family</span>
+  </div>
+
+  <div class="empty" id="results">
+    <div class="symbol">🎟️</div>
+    <h3>Something exciting is coming.</h3>
+    <p>We're preparing the Top Tickets event directory.<br>
+    Published events will appear here as they become available.</p>
+  </div>
+</main>
+
+<section id="about" style="padding:20px 7% 45px">
+  <h2>Events bring us together.</h2>
+  <p style="color:#aab6c8;line-height:1.7">
+    Top Tickets makes discovering events easier.
+    Find experiences, explore destinations and connect
+    with event organisers.
+  </p>
+</section>
+
+<footer>
+  © 2026 Top Tickets. All rights reserved.
+  <br><br>Discover. Connect. Experience.
+</footer>
+
+<script>
+const states = [
+"Alabama","Alaska","Arizona","Arkansas","California",
+"Colorado","Connecticut","Delaware","Florida","Georgia",
+"Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas",
+"Kentucky","Louisiana","Maine","Maryland","Massachusetts",
+"Michigan","Minnesota","Mississippi","Missouri","Montana",
+"Nebraska","Nevada","New Hampshire","New Jersey",
+"New Mexico","New York","North Carolina","North Dakota",
+"Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island",
+"South Carolina","South Dakota","Tennessee","Texas","Utah",
+"Vermont","Virginia","Washington","West Virginia",
+"Wisconsin","Wyoming"
+];
+
+const selector = document.getElementById("state");
+states.forEach(name => {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  selector.appendChild(option);
+});
+
+function searchEvents(){
+  const keyword = document.getElementById("keyword").value;
+  const state = selector.value;
+  document.getElementById("results").innerHTML =
+    '<div class="symbol">🔎</div>' +
+    '<h3>Event directory coming soon</h3>' +
+    '<p>Your search: ' +
+    (keyword || "All events") +
+    '<br>Location: ' +
+    (state || "All 50 States") +
+    '<br>Published event listings will appear here.</p>';
+}
+</script>
+
+</body>
+</html>
+
